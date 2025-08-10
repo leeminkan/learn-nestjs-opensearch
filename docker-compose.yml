@@ -1,0 +1,27 @@
+version: '3.8'
+services:
+  opensearch-node:
+    image: opensearchproject/opensearch:2.11.0 # Use a specific version for stability
+    container_name: opensearch-node
+    environment:
+      - discovery.type=single-node
+      # IMPORTANT: For local development only, we disable security.
+      - plugins.security.disabled=true
+    ports:
+      - "9200:9200" # API port
+      - "9600:9600" # Performance Analyzer port
+    volumes:
+      - ./opensearch/opensearch-data:/usr/share/opensearch/data
+
+  opensearch-dashboards:
+    image: opensearchproject/opensearch-dashboards:2.11.0
+    container_name: opensearch-dashboards
+    ports:
+      - "5601:5601"
+    environment:
+      # Tells the dashboard where to find the OpenSearch node
+      OPENSEARCH_HOSTS: '["http://opensearch-node:9200"]'
+      # IMPORTANT: For local development only, we disable security.
+      DISABLE_SECURITY_DASHBOARDS_PLUGIN: true 
+    depends_on:
+      - opensearch-node
