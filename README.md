@@ -1,3 +1,13 @@
+# Screenshots
+
+## Product Search Interface
+
+![OpenSearch Product Interface](./docs/assets/opensearch-product.png)
+
+## Search API Response
+
+![Search API Response](./docs/assets/search-api.png)
+
 ## Note
 
 - Install Rest Client extension vscode to run these curls command easier.

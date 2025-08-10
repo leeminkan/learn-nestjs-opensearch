@@ -41,7 +41,22 @@ export class ProductSubscriber implements EntitySubscriberInterface<Product> {
         });
         if (indexExists.body) {
           await this.opensearchClient.indices.delete({ index: PRODUCT_INDEX });
-          await this.opensearchClient.indices.create({ index: PRODUCT_INDEX });
+          await this.opensearchClient.indices.create({
+            index: PRODUCT_INDEX,
+            body: {
+              mappings: {
+                properties: {
+                  id: { type: 'keyword' },
+                  name: { type: 'text' },
+                  description: { type: 'text' },
+                  price: { type: 'double' }, // Use 'double' to accept both integers and decimals
+                  category: { type: 'keyword' },
+                  createdAt: { type: 'date' },
+                  updatedAt: { type: 'date' },
+                },
+              },
+            },
+          });
         }
       } catch (error) {
         this.logger.error('Error clearing products from index:', error);
